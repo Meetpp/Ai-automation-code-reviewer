@@ -1,0 +1,33 @@
+{
+  "name": "ai-workflow-setup",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "workflow:install": "node bin/install.mjs",
+    "workflow:setup": "node bin/setup.mjs",
+    "sdk:pack": "cd sdk && npm pack",
+    "workflow:sync": "node scripts/sync-workflow.mjs",
+    "workflow:check": "node scripts/sync-workflow.mjs --check",
+    "workflow:test": "node plugins/dev-workflow/hooks/restrict-protected-push.mjs --selftest && node bin/setup.mjs --selftest",
+    "secure-review:test": "python3 plugins/dev-workflow/skills/secure-review/scripts/secure_review.py selftest"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
